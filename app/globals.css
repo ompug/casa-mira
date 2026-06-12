@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+:root {
+  /* Casa Mira palette — warm desert */
+  --sand-50: #faf6f0;
+  --sand-100: #f3ece1;
+  --sand-200: #e7dac7;
+  --sand-300: #d6c1a3;
+  --sand-400: #c2a47e;
+  --clay-500: #a9683f;
+  --clay-600: #8f5230;
+  --clay-700: #6f3e24;
+  --ink-900: #2b211a;
+  --ink-700: #4f4138;
+  --ink-500: #7a695c;
+  --sage-500: #8a9179;
+  --error-600: #b3402e;
+  --success-600: #4e7a4a;
+}
+
+@theme inline {
+  --color-sand-50: var(--sand-50);
+  --color-sand-100: var(--sand-100);
+  --color-sand-200: var(--sand-200);
+  --color-sand-300: var(--sand-300);
+  --color-sand-400: var(--sand-400);
+  --color-clay-500: var(--clay-500);
+  --color-clay-600: var(--clay-600);
+  --color-clay-700: var(--clay-700);
+  --color-ink-900: var(--ink-900);
+  --color-ink-700: var(--ink-700);
+  --color-ink-500: var(--ink-500);
+  --color-sage-500: var(--sage-500);
+  --color-error-600: var(--error-600);
+  --color-success-600: var(--success-600);
+  --font-serif: var(--font-fraunces);
+  --font-sans: var(--font-inter);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--sand-50);
+  color: var(--ink-900);
+  font-family: var(--font-inter), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--clay-500);
+  color: var(--sand-50);
+}
+
+/* Focus visibility — deliberate, consistent ring */
+:focus-visible {
+  outline: 2px solid var(--clay-600);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Visually hidden, still announced by screen readers */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Skeleton shimmer */
+@keyframes skeleton-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.skeleton {
+  background: var(--sand-200);
+  border-radius: 6px;
+  animation: skeleton-pulse 1.4s ease-in-out infinite;
+}
